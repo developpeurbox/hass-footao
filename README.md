@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="/doc/images/example.png" alt="Exemple d'affichage" width="400"/>
+  <img src="/doc/images/example.jpg" alt="Exemple d'affichage" width="400"/>
 </p>
 
 # Footao.tv — Intégration HACS pour Home Assistant
