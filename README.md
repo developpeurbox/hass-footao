@@ -135,6 +135,39 @@ La carte **Footao Game Card** est **incluse** dans l'intégration : aucune insta
 
 > **Vous aviez installé la carte séparément ?** Désinstallez-la dans HACS (Frontend) et supprimez l'ancienne ressource Lovelace pour éviter un doublon.
 
+#### Ajout et configuration
+
+Ajoutez la carte depuis le tableau de bord (**Ajouter une carte** → **Footao Game Card**). Toutes les options sont disponibles dans l'éditeur graphique. Le sélecteur de sensor liste tous les sensors de l'intégration Footao, **même s'ils ont été renommés**.
+
+```yaml
+type: custom:footao-game-card
+entity: sensor.mon_club
+```
+
+| Option | Valeurs | Défaut | Description |
+|---|---|---|---|
+| `entity` | entity_id | — | Sensor Footao à afficher (obligatoire) |
+| `mode` | `full` / `mini` | `full` | `mini` affiche uniquement le match et le jour sur une ligne |
+| `mini_show_time` | `true` / `false` | `true` | Affiche l'heure en mode mini |
+| `scale` | `40` à `150` | `100` | Taille de la carte en %, pratique pour réduire sur smartphone |
+| `theme` | `dark` / `light` / `auto` | `dark` | `auto` suit le thème Home Assistant (clair/sombre dynamique) |
+| `background` | couleur CSS ou variable | selon le thème | Remplace le fond de la carte, ex. `#ffffff` ou `var(--card-background-color)` |
+| `footer_bg` | couleur CSS | selon le thème | Fond du bandeau de date |
+| `footer_color` | couleur CSS | selon le thème | Couleur du texte du bandeau de date |
+
+> [!NOTE]
+> L'éditeur graphique limite la taille à 120 % ; le YAML accepte jusqu'à 150 %.
+
+Exemple : carte mini, réduite à 80 % et qui suit le thème de Home Assistant :
+
+```yaml
+type: custom:footao-game-card
+entity: sensor.mon_club
+mode: mini
+scale: 80
+theme: auto
+```
+
 
 ### 🔔 Notification
 
