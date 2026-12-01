@@ -2,7 +2,7 @@
    Footao Game Card
    ======================================================== */
 
-const FOOTAO_GAME_CARD_VERSION = "v0.2.1";
+const FOOTAO_GAME_CARD_VERSION = "v0.2.2";
 
 /* Domaine de l'intégration (celui du manifest.json). Sert à retrouver
    les sensors footao dans l'éditeur, quel que soit leur nom. */
@@ -193,9 +193,12 @@ class FootaoGameCard extends HTMLElement {
         display: flex; flex-direction: column; gap: 1px;
       }
       #${uid} .mini-date  { font-size: 12px; font-weight: 600; color: var(--footao-footer-color); }
+      #${uid} .mini-line {
+        display: flex; align-items: baseline; justify-content: flex-end; gap: 6px;
+      }
       #${uid} .mini-chaine {
         font-size: 11px; color: var(--fc-faint);
-        max-width: 120px; white-space: nowrap;
+        max-width: 90px; white-space: nowrap;
         overflow: hidden; text-overflow: ellipsis;
       }
       #${uid} .mini-heure { font-size: 15px; font-weight: 800; color: var(--fc-strong); }
@@ -298,8 +301,11 @@ class FootaoGameCard extends HTMLElement {
             </div>
             <div class="mini-when">
               ${date ? `<span class="mini-date">${esc(date)}</span>` : ""}
-              ${chaines ? `<span class="mini-chaine">${esc(chaines)}</span>` : ""}
-              ${showTime && heure ? `<span class="mini-heure">${esc(heure)}</span>` : ""}
+              ${chaines || (showTime && heure) ? `
+                <div class="mini-line">
+                  ${chaines ? `<span class="mini-chaine">${esc(chaines)}</span>` : ""}
+                  ${showTime && heure ? `<span class="mini-heure">${esc(heure)}</span>` : ""}
+                </div>` : ""}
             </div>
           </div>
         </div>
