@@ -167,7 +167,8 @@ mode: mini
 scale: 80
 theme: auto
 ```
-
+<p align="center">
+  <img src="/doc/images/mini.jpg" alt="Exemple d'affichage" width="400"/>
 
 ### 🔔 Notification
 
