@@ -2,7 +2,7 @@
    Footao Game Card
    ======================================================== */
 
-const FOOTAO_GAME_CARD_VERSION = "v0.2.3";
+const FOOTAO_GAME_CARD_VERSION = "v0.2.4";
 
 /* Domaine de l'intégration (celui du manifest.json). Sert à retrouver
    les sensors footao dans l'éditeur, quel que soit leur nom. */
@@ -100,11 +100,7 @@ class FootaoGameCard extends HTMLElement {
   _css(uid) {
     return `
       #${uid} .foot-card {
-        background: var(--fc-bg);
-        border-radius: 16px;
         position: relative;
-        overflow: hidden;
-        border: 1px solid var(--fc-border);
         font-family: -apple-system, BlinkMacSystemFont, sans-serif;
         zoom: var(--fc-zoom, 1);
       }
@@ -229,7 +225,7 @@ class FootaoGameCard extends HTMLElement {
     const pasDeMatch = (fin && fin < now) || (!b.domicile && !b.exterieur);
 
     const wrap = (inner) => `
-      <ha-card>
+      <ha-card style="background: var(--fc-bg); border: 1px solid var(--fc-border); overflow: hidden;">
         <style>${this._css(uid)}</style>
         <div id="${uid}">${inner}</div>
       </ha-card>
