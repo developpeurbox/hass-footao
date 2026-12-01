@@ -2,7 +2,7 @@
    Footao Game Card
    ======================================================== */
 
-const FOOTAO_GAME_CARD_VERSION = "v0.2.2";
+const FOOTAO_GAME_CARD_VERSION = "v0.2.3";
 
 /* Domaine de l'intégration (celui du manifest.json). Sert à retrouver
    les sensors footao dans l'éditeur, quel que soit leur nom. */
@@ -181,7 +181,7 @@ class FootaoGameCard extends HTMLElement {
         filter: drop-shadow(0 2px 5px var(--fc-shadow));
       }
       #${uid} .mini-teams {
-        flex: 1 1 auto; min-width: 0;
+        flex: 1 1 0; min-width: 0;
         display: flex; flex-direction: column; gap: 1px;
       }
       #${uid} .mini-name {
@@ -189,18 +189,20 @@ class FootaoGameCard extends HTMLElement {
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       #${uid} .mini-when {
-        flex: 0 0 auto; text-align: right;
+        flex: 0 0 auto; max-width: 60%; text-align: right;
         display: flex; flex-direction: column; gap: 1px;
       }
       #${uid} .mini-date  { font-size: 12px; font-weight: 600; color: var(--footao-footer-color); }
       #${uid} .mini-line {
-        display: flex; align-items: baseline; justify-content: flex-end; gap: 6px;
+        display: flex; align-items: baseline; justify-content: flex-end;
+        gap: 6px; min-width: 0;
       }
       #${uid} .mini-chaine {
         font-size: 11px; color: var(--fc-faint);
-        max-width: 90px; white-space: nowrap;
+        min-width: 0; white-space: nowrap;
         overflow: hidden; text-overflow: ellipsis;
       }
+      #${uid} .mini-heure { flex: 0 0 auto; }
       #${uid} .mini-heure { font-size: 15px; font-weight: 800; color: var(--fc-strong); }
       #${uid} .mini-none  { font-size: 12px; font-style: italic; color: var(--fc-faint); }
     `;
