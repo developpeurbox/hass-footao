@@ -183,7 +183,7 @@ Voir les [**Footao blueprints**](https://github.com/developpeurbox/hass-footao/b
 
 | Attribut | Description |
 |---|---|
-| `state` | Nom de la chaîne TV (ex: TF1) |
+| `state` | Première chaîne TV (ex: TF1), `Inconnu` si non précisée, ou `Aucun match` |
 | `team` | Nom de l'équipe suivie |
 | `logoTeam` | URL du logo de l'équipe suivie |
 | `domicile` | Équipe à domicile |
@@ -197,10 +197,16 @@ Voir les [**Footao blueprints**](https://github.com/developpeurbox/hass-footao/b
 | `datetime_fin` | Fin estimée ISO (ex: 2026-06-05 00:10:00) |
 | `display` | `true` si le match est dans le futur |
 | `heure` | Heure de diffusion (ex: 21:10) |
-| `chaine` | Nom de la chaîne TV |
-| `logo` | Style CSS du sprite chaîne (footao.tv) |
+| `diffuseur1` | Nom de la première chaîne TV |
+| `logo1` | Style CSS du sprite de la première chaîne (footao.tv) |
+| `diffuseur2` | Nom de la deuxième chaîne TV, si le match en a une |
+| `logo2` | Style CSS du sprite de la deuxième chaîne (footao.tv) |
 | `game` | Texte brut du match (ex: France · Côte d'Ivoire) |
 | `clubs_updated_at` | Date de dernière mise à jour du fichier clubs |
 | `clubs_source` | Source du fichier clubs (ex: `github`) |
+| `scraped_at` | Date/heure du dernier scraping (ex: 2026-10-04 17:02:15) |
+
+> [!NOTE]
+> Quand aucun match n'est trouvé, seuls `team`, `logoTeam`, `clubs_updated_at`, `clubs_source` et `scraped_at` sont renseignés.
 
 </details>
