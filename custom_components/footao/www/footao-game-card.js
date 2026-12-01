@@ -2,7 +2,7 @@
    Footao Game Card
    ======================================================== */
 
-const FOOTAO_GAME_CARD_VERSION = "v0.2.4";
+const FOOTAO_GAME_CARD_VERSION = "v0.2.5";
 
 /* Domaine de l'intégration (celui du manifest.json). Sert à retrouver
    les sensors footao dans l'éditeur, quel que soit leur nom. */
@@ -88,6 +88,7 @@ class FootaoGameCard extends HTMLElement {
     set("--fc-soft",   t.soft);
     set("--fc-faint",  t.faint);
     set("--fc-border", t.border);
+    set("--fc-channel", c.channel_color || t.faint);  // chaîne + type de match
     set("--fc-shadow", t.shadow);
 
     set("--footao-footer-bg",    c.footer_bg    || t.footerBg);
@@ -114,7 +115,7 @@ class FootaoGameCard extends HTMLElement {
         font-weight: 700; color: var(--fc-text); font-size: 16px; display: block;
       }
       #${uid} .foot-game-competition {
-        font-size: 12px; color: var(--fc-faint); display: block;
+        font-size: 12px; color: var(--fc-channel); display: block;
         margin-top: 3px; font-style: italic;
       }
       #${uid} .teams {
@@ -153,7 +154,7 @@ class FootaoGameCard extends HTMLElement {
       }
       #${uid} .center { text-align: center; flex: 0 0 auto; min-width: 96px; }
       #${uid} .sprite  { width: 64px; height: 15px; margin: 0 auto 4px; }
-      #${uid} .chaine  { font-size: 12px; color: var(--fc-faint); margin-bottom: 4px; }
+      #${uid} .chaine  { font-size: 12px; color: var(--fc-channel); margin-bottom: 4px; }
       #${uid} .channel-zone {
         display: flex; flex-direction: column; align-items: center;
         gap: 2px; margin-bottom: 5px;
@@ -194,7 +195,7 @@ class FootaoGameCard extends HTMLElement {
         gap: 6px; min-width: 0;
       }
       #${uid} .mini-chaine {
-        font-size: 11px; color: var(--fc-faint);
+        font-size: 11px; color: var(--fc-channel);
         min-width: 0; white-space: nowrap;
         overflow: hidden; text-overflow: ellipsis;
       }
@@ -453,6 +454,7 @@ class FootaoGameCardEditor extends HTMLElement {
     const background  = c.background   || "";
     const footerBg    = c.footer_bg    || "rgba(0,0,0,0.45)";
     const footerColor = c.footer_color || "#c8a96e";
+    const channelColor = c.channel_color || "";
     const showTime    = c.mini_show_time !== false;
 
     const toHex = (v, fallback = "#000000") =>
@@ -542,6 +544,15 @@ class FootaoGameCardEditor extends HTMLElement {
         </div>
 
         <div class="field">
+          <label>Couleur de la chaîne et du type de match</label>
+          <div class="color-row">
+            <input type="color" id="channel-picker" value="${esc(toHex(channelColor, "#9a9aa8"))}">
+            <input type="text"  id="channel-text"   value="${esc(channelColor)}" placeholder="ex: #9a9aa8 ou var(--secondary-text-color)">
+          </div>
+          <span class="hint">Chaîne TV et compétition (carte complète). Vide = couleur du thème.</span>
+        </div>
+
+        <div class="field">
           <label>Couleur de fond du bandeau</label>
           <div class="color-row">
             <input type="color" id="footer-bg-picker" value="${esc(toHex(footerBg))}">
@@ -615,6 +626,7 @@ class FootaoGameCardEditor extends HTMLElement {
       });
     };
     bindColor("bg-picker",           "bg-text",           "background");
+    bindColor("channel-picker",      "channel-text",      "channel_color");
     bindColor("footer-bg-picker",    "footer-bg-text",    "footer_bg");
     bindColor("footer-color-picker", "footer-color-text", "footer_color");
   }
